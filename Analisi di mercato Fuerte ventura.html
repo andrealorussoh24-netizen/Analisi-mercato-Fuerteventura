@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="it" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Mercato Immobiliare Turistico - Fuerteventura 2024</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Dune Serenity -->
+    <!-- Application Structure Plan: Ho progettato l'applicazione come una dashboard a pagina singola con navigazione a schede. Questa struttura trasforma un'analisi lineare in un'esperienza interattiva e non gerarchica. L'utente (investitore) può accedere direttamente alle informazioni di suo interesse — dai dati grezzi di mercato ("Mercato in Cifre") alle raccomandazioni strategiche ("Analisi Strategica") — facilitando una rapida comprensione e sintesi. Il flusso è pensato per partire da una panoramica generale (Dashboard), approfondire i dati quantitativi e qualitativi, per poi convergere verso insight e azioni concrete ("Piano d'Azione"). Questa architettura è ottimale per la fruibilità e la presa di decisioni, superando la rigidità di un report tradizionale. -->
+    <!-- Visualization & Content Choices: Ho scelto visualizzazioni mirate per ogni tipo di dato. KPI Cards (HTML/CSS) per un impatto immediato nella Dashboard. Un grafico a barre orizzontali (Chart.js) per confrontare chiaramente la provenienza dei turisti. Un grafico a linee (Chart.js) per illustrare la stagionalità. Per prezzi e occupazione, ho usato schede interattive (JS) per evitare grafici complessi, fornendo dati specifici e chiari al click. Un grafico a ciambella (Chart.js) mostra la quota dei canali di prenotazione. Il piano d'azione è un diagramma di processo (HTML/CSS) per massima chiarezza. Queste scelte, senza SVG o Mermaid, rendono i dati digeribili e supportano il flusso decisionale dell'investitore. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdfcf9;
+            color: #334155;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #dd6b20;
+            border-bottom-color: #dd6b20;
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            transition: transform 0.2s ease-in-out;
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+        }
+        .btn-filter {
+            transition: all 0.2s ease;
+        }
+        .btn-filter.active {
+            background-color: #dd6b20;
+            color: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-700">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold text-slate-800">Fuerteventura 2024</h1>
+                    <p class="text-sm text-slate-500">Dashboard per l'Investitore Immobiliare Turistico</p>
+                </div>
+            </div>
+            <nav class="border-t border-slate-200">
+                <ul class="flex flex-wrap justify-center sm:justify-start -mb-px text-sm font-medium text-center">
+                    <li class="mr-2"><a href="#dashboard" class="nav-link inline-block p-4">Dashboard</a></li>
+                    <li class="mr-2"><a href="#mercato" class="nav-link">Mercato in Cifre</a></li>
+                    <li class="mr-2"><a href="#profilo" class="nav-link">Profilo Turista</a></li>
+                    <li class="mr-2"><a href="#strategia" class="nav-link">Analisi Strategica</a></li>
+                    <li><a href="#piano" class="nav-link">Piano d'Azione</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+        
+        <section id="dashboard" class="mb-12">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Panoramica del Mercato 2024</h2>
+            <p class="text-slate-600 mb-6">I principali indicatori di performance del mercato turistico di Fuerteventura offrono una visione d'insieme delle opportunità. L'isola conferma la sua forte attrattiva internazionale e una domanda sostenuta durante tutto l'anno.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="kpi-card">
+                    <h3 class="font-semibold text-slate-500">Arrivi Totali 2024</h3>
+                    <p class="text-4xl font-bold text-amber-600">2.49M</p>
+                    <p class="text-sm text-slate-500">+9.6% vs 2023</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="font-semibold text-slate-500">Quota Turisti Internazionali</h3>
+                    <p class="text-4xl font-bold text-amber-600">92.8%</p>
+                    <p class="text-sm text-slate-500">Dominanza del mercato europeo</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="font-semibold text-slate-500">Occupazione Media Stimata</h3>
+                    <p class="text-4xl font-bold text-amber-600">~75%</p>
+                    <p class="text-sm text-slate-500">Su base annua per affitti brevi</p>
+                </div>
+                <div class="kpi-card">
+                    <h3 class="font-semibold text-slate-500">Spesa Media per Turista</h3>
+                    <p class="text-4xl font-bold text-amber-600">1.417€</p>
+                    <p class="text-sm text-slate-500">Indicatore di un target di qualità</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="mercato" class="mb-12 pt-16 -mt-16">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Mercato in Cifre</h2>
+            <p class="text-slate-600 mb-6">Questa sezione fornisce un'analisi dettagliata dei dati quantitativi. Esplora la provenienza dei visitatori, la stagionalità dei flussi turistici e le performance economiche delle diverse tipologie di immobile.</p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-800">Provenienza Principali Mercati Internazionali 2024</h3>
+                    <div class="chart-container">
+                        <canvas id="nationalityChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-800">Andamento della Stagionalità</h3>
+                     <p class="text-sm text-slate-500 mb-4">Stima dei flussi mensili basata su alta e bassa stagione. L'isola gode di un turismo costante, con picchi estivi e invernali.</p>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="seasonalityChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md lg:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-800">Performance per Tipologia di Immobile</h3>
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button class="btn-filter active py-2 px-4 bg-slate-200 text-slate-700 rounded-full text-sm font-semibold" data-type="bilocale">Bilocale</button>
+                        <button class="btn-filter py-2 px-4 bg-slate-200 text-slate-700 rounded-full text-sm font-semibold" data-type="trilocale">Trilocale</button>
+                        <button class="btn-filter py-2 px-4 bg-slate-200 text-slate-700 rounded-full text-sm font-semibold" data-type="villa">Villa</button>
+                    </div>
+                    <div id="property-info" class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-stone-100 p-6 rounded-lg">
+                        <div>
+                            <h4 class="font-semibold text-slate-500">Prezzo Medio a Notte</h4>
+                            <p id="price-value" class="text-3xl font-bold text-amber-600">€80 - €150</p>
+                        </div>
+                        <div>
+                            <h4 class="font-semibold text-slate-500">Occupazione Stimata</h4>
+                            <p id="occupancy-value" class="text-3xl font-bold text-amber-600">~78%</p>
+                            <p id="occupancy-desc" class="text-sm text-slate-500">Ideale per coppie e smart workers</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profilo" class="mb-12 pt-16 -mt-16">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Profilo Turista e Tendenze</h2>
+             <p class="text-slate-600 mb-6">Comprendere chi visita Fuerteventura e perché è cruciale per posizionare correttamente un'offerta immobiliare. Oltre al turismo balneare tradizionale, emergono nuove nicchie di mercato ad alto potenziale.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md lg:col-span-2">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-800">Motivazioni Principali e Trend Emergenti</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">☀️</span>
+                            <div>
+                                <h4 class="font-semibold">Turismo Balneare e Relax</h4>
+                                <p class="text-sm text-slate-600">Le spiagge iconiche e il clima mite restano il driver principale.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-2xl mr-4">🏄</span>
+                             <div>
+                                <h4 class="font-semibold">Sport Acquatici</h4>
+                                <p class="text-sm text-slate-600">Meta mondiale per windsurf, kitesurf e surf, attira un target giovane e attivo.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                             <span class="text-2xl mr-4">💻</span>
+                             <div>
+                                <h4 class="font-semibold text-amber-700">TREND: Smart Working</h4>
+                                <p class="text-sm text-slate-600">Crescente domanda da nomadi digitali per soggiorni medio-lunghi. Connessione internet veloce è un must.</p>
+                            </div>
+                        </div>
+                         <div class="flex items-start">
+                             <span class="text-2xl mr-4">🌿</span>
+                             <div>
+                                <h4 class="font-semibold text-amber-700">TREND: Turismo Esperienziale</h4>
+                                <p class="text-sm text-slate-600">Ricerca di autenticità, natura e cultura locale, oltre la semplice vacanza.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-800">Canali di Prenotazione</h3>
+                    <div class="chart-container h-64">
+                         <canvas id="bookingChannelsChart"></canvas>
+                    </div>
+                    <p class="text-sm text-slate-600 mt-4 text-center">Le OTA (Online Travel Agencies) sono dominanti, rendendo indispensabile una presenza ottimale su queste piattaforme.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2 lg:col-span-3">
+                    <h3 class="text-lg font-semibold mb-4 text-slate-800">Calendario Opportunità 2025</h3>
+                    <p class="text-slate-600 mb-4">Date chiave per massimizzare l'occupazione e applicare tariffe di alta stagione.</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="bg-amber-500 text-white text-xs font-bold mr-3 px-2.5 py-0.5 rounded-full">Q1</span> <strong>Carnevale di Corralejo (13-23 Marzo):</strong> Forte afflusso turistico locale e internazionale.</li>
+                        <li class="flex items-center"><span class="bg-amber-500 text-white text-xs font-bold mr-3 px-2.5 py-0.5 rounded-full">Q2</span> <strong>Pasqua (metà Aprile):</strong> Settimana di picco assoluto, altissima domanda.</li>
+                        <li class="flex items-center"><span class="bg-amber-500 text-white text-xs font-bold mr-3 px-2.5 py-0.5 rounded-full">Q3</span> <strong>Windsurfing & Kiteboarding World Cup (Luglio-Agosto):</strong> Evento globale che attira un target sportivo con alta capacità di spesa.</li>
+                        <li class="flex items-center"><span class="bg-amber-500 text-white text-xs font-bold mr-3 px-2.5 py-0.5 rounded-full">Q4</span> <strong>Vacanze di Natale e Capodanno:</strong> Periodo di altissima stagione, ideale per soggiorni familiari.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="strategia" class="mb-12 pt-16 -mt-16">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Analisi Strategica per l'Investitore</h2>
+            <p class="text-slate-600 mb-6">Questa sezione traduce i dati di mercato in una strategia d'investimento chiara. Identifichiamo il target più redditizio, gli immobili su cui puntare e come differenziarsi per ottenere un vantaggio competitivo.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h3 class="text-lg font-semibold text-amber-700 mb-3">🎯 Target più Profittevole</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-600">
+                        <li><strong>Coppie e Famiglie Internazionali (35-55 anni):</strong> Alta capacità di spesa, cercano comfort e servizi.</li>
+                        <li><strong>Sportivi (25-45 anni):</strong> Target specifico per zone come Corralejo e Sotavento.</li>
+                        <li><strong>Smart Workers / Nomadi Digitali:</strong> Segmento in crescita, ideale per riempire la media stagione.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                     <h3 class="text-lg font-semibold text-amber-700 mb-3">🏠 Immobili più Interessanti</h3>
+                    <ul class="list-disc list-inside space-y-2 text-slate-600">
+                        <li><strong>Trilocale (2 camere):</strong> Massima versatilità e richiesta per famiglie e gruppi.</li>
+                        <li><strong>Bilocale con spazi esterni:</strong> Perfetto per coppie e smart workers, il terrazzo/giardino è un plus decisivo.</li>
+                        <li><strong>Villa con piscina:</strong> Nicchia di lusso con rendimenti elevati, per un investimento più importante.</li>
+                    </ul>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md md:col-span-2">
+                     <h3 class="text-lg font-semibold text-amber-700 mb-3">✨ Punti Differenzianti per Emergere</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <h4 class="font-semibold">Design Moderno e Funzionale</h4>
+                            <p class="text-sm text-slate-600">Superare l'offerta standard con arredi curati e un'identità visiva forte.</p>
+                        </div>
+                         <div>
+                            <h4 class="font-semibold">Tecnologia e Servizi per Smart Working</h4>
+                            <p class="text-sm text-slate-600">Wi-Fi in fibra ottica, postazione lavoro dedicata, self check-in smart.</p>
+                        </div>
+                         <div>
+                            <h4 class="font-semibold">Offerta di Esperienze Locali</h4>
+                            <p class="text-sm text-slate-600">Partnership per offrire corsi di surf, tour enogastronomici, escursioni. Trasformare il soggiorno in un'esperienza.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="piano" class="pt-16 -mt-16">
+            <h2 class="text-2xl font-bold text-slate-800 mb-2">Piano d'Azione Pratico</h2>
+            <p class="text-slate-600 mb-8">Un percorso strategico in 4 mosse chiave per entrare nel mercato di Fuerteventura e massimizzare la redditività del tuo investimento immobiliare turistico.</p>
+            <div class="relative pl-8 border-l-2 border-dashed border-amber-500">
+                <div class="mb-8">
+                    <div class="absolute -left-4 top-0 w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
+                    <h3 class="text-xl font-semibold text-slate-800">Posizionamento e Acquisto</h3>
+                    <p class="text-slate-600 mt-1">Scegli la zona (es. Corralejo per dinamismo, El Cotillo per charme) in base al target. Acquista un trilocale con potenziale e prevedi un budget per una ristrutturazione mirata (design, Wi-Fi Fibra, postazione lavoro).</p>
+                </div>
+                <div class="mb-8">
+                    <div class="absolute -left-4 top-0 w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">2</div>
+                    <h3 class="text-xl font-semibold text-slate-800">Creazione del Brand</h3>
+                    <p class="text-slate-600 mt-1">Crea un'identità unica per la tua proprietà. Investi in un servizio fotografico e video professionale che racconti un'emozione. Prepara un welcome kit con prodotti locali e una guida personalizzata dell'isola.</p>
+                </div>
+                <div class="mb-8">
+                    <div class="absolute -left-4 top-0 w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">3</div>
+                    <h3 class="text-xl font-semibold text-slate-800">Strategia di Distribuzione</h3>
+                    <p class="text-slate-600 mt-1">Ottimizza gli annunci su Booking.com e Airbnb. Sviluppa un sito web semplice per prenotazioni dirette (offrendo un piccolo sconto). Utilizza Instagram con contenuti di qualità per attrarre il tuo target.</p>
+                </div>
+                <div>
+                    <div class="absolute -left-4 top-0 w-8 h-8 bg-amber-500 text-white rounded-full flex items-center justify-center font-bold">4</div>
+                    <h3 class="text-xl font-semibold text-slate-800">Gestione e Ottimizzazione</h3>
+                    <p class="text-slate-600 mt-1">Adotta un sistema di prezzi dinamici. Automatizza la comunicazione con gli ospiti. Affidati a un team locale di fiducia per pulizie e manutenzione. Raccogli attivamente recensioni per costruire la tua reputazione online.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white mt-12 border-t">
+        <div class="container mx-auto px-4 py-6 text-center text-sm text-slate-500">
+            <p>&copy; 2025 - Report interattivo generato per analisi di investimento. I dati sono basati su stime e fonti pubbliche relative al 2024.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const marketData = {
+                nationalities: {
+                    labels: ['Regno Unito', 'Germania', 'Italia', 'Francia', 'Paesi Bassi', 'Irlanda'],
+                    data: [774966, 769847, 143820, 132596, 72110, 68294]
+                },
+                seasonality: {
+                    labels: ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'],
+                    data: [85, 90, 95, 75, 70, 75, 95, 100, 85, 80, 75, 90] 
+                },
+                propertyTypes: {
+                    bilocale: { price: '€80 - €150', occupancy: '~78%', desc: 'Ideale per coppie e smart workers' },
+                    trilocale: { price: '€120 - €250', occupancy: '~82%', desc: 'La più richiesta da famiglie e gruppi' },
+                    villa: { price: '€250 - €600+', occupancy: '~75%', desc: 'Nicchia lusso, alta redditività' }
+                },
+                bookingChannels: {
+                    labels: ['OTA (Booking, Airbnb, etc.)', 'Prenotazioni Dirette', 'Altro'],
+                    data: [80, 15, 5]
+                }
+            };
+
+            const chartColors = {
+                background: 'rgba(221, 107, 32, 0.2)',
+                border: 'rgba(221, 107, 32, 1)',
+                grid: 'rgba(203, 213, 225, 0.5)'
+            };
+            
+            Chart.defaults.font.family = 'Inter';
+            Chart.defaults.color = '#64748b';
+
+            const tooltipTitle = (tooltipItems) => {
+                return '';
+            };
+
+            const tooltipLabel = (context) => {
+                let label = context.dataset.label || '';
+                if (label) {
+                    label += ': ';
+                }
+                if (context.parsed.y !== null) {
+                    label += new Intl.NumberFormat('it-IT').format(context.parsed.y);
+                }
+                return label;
+            };
+
+            function createNationalityChart() {
+                const ctx = document.getElementById('nationalityChart')?.getContext('2d');
+                if (!ctx) return;
+                new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: marketData.nationalities.labels,
+                        datasets: [{
+                            label: 'Numero di Turisti',
+                            data: marketData.nationalities.data,
+                            backgroundColor: chartColors.background,
+                            borderColor: chartColors.border,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y',
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (context) => `${context.label}: ${new Intl.NumberFormat('it-IT').format(context.parsed.x)} turisti`
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: { color: chartColors.grid },
+                                beginAtZero: true
+                            },
+                            y: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createSeasonalityChart() {
+                const ctx = document.getElementById('seasonalityChart')?.getContext('2d');
+                if (!ctx) return;
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: marketData.seasonality.labels,
+                        datasets: [{
+                            label: 'Indice di Affluenza',
+                            data: marketData.seasonality.data,
+                            fill: true,
+                            backgroundColor: chartColors.background,
+                            borderColor: chartColors.border,
+                            tension: 0.4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: { display: false },
+                        },
+                        scales: {
+                            y: {
+                                grid: { color: chartColors.grid },
+                                ticks: {
+                                    callback: function(value) {
+                                        return value + '%';
+                                    }
+                                }
+                            },
+                             x: {
+                                grid: { display: false }
+                            }
+                        }
+                    }
+                });
+            }
+
+            function createBookingChannelsChart() {
+                const ctx = document.getElementById('bookingChannelsChart')?.getContext('2d');
+                if (!ctx) return;
+                new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: marketData.bookingChannels.labels,
+                        datasets: [{
+                            data: marketData.bookingChannels.data,
+                            backgroundColor: [
+                                'rgba(221, 107, 32, 0.8)',
+                                'rgba(221, 107, 32, 0.5)',
+                                'rgba(221, 107, 32, 0.2)'
+                            ],
+                            borderColor: '#ffffff',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    boxWidth: 12,
+                                    padding: 15
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+            
+            createNationalityChart();
+            createSeasonalityChart();
+            createBookingChannelsChart();
+
+            const filterButtons = document.querySelectorAll('.btn-filter');
+            const priceValue = document.getElementById('price-value');
+            const occupancyValue = document.getElementById('occupancy-value');
+            const occupancyDesc = document.getElementById('occupancy-desc');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    const type = button.dataset.type;
+                    const data = marketData.propertyTypes[type];
+                    if(data) {
+                        priceValue.textContent = data.price;
+                        occupancyValue.textContent = data.occupancy;
+                        occupancyDesc.textContent = data.desc;
+                    }
+                });
+            });
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.4
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+            
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+        });
+    </script>
+</body>
+</html>
